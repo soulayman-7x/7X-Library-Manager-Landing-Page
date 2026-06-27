@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr" id="htmlRoot">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="7X Library Manager — نظام إدارة مكتبات متكامل وذكي مبني بـ PHP Vanilla مع تصميم زجاجي عصري. نقطة بيع، فواتير، مخزون، تقارير، وأكثر." />
-  <meta name="keywords" content="إدارة مكتبة، نظام POS، مخزون، فواتير، تقارير، PHP, library management system" />
-  <meta property="og:title" content="7X Library Manager — نظام إدارة مكتبات الجيل القادم" />
-  <meta property="og:description" content="حل متكامل لإدارة مكتبتك بذكاء وسرعة مذهلة" />
+  <meta name="description" content="7X Library Manager — A complete smart library management system built with PHP Vanilla featuring a modern glassmorphism design. POS, invoices, inventory, reports, and more." />
+  <meta name="keywords" content="library management, POS system, inventory, invoices, reports, PHP, library management system, إدارة مكتبة" />
+  <meta property="og:title" content="7X Library Manager — Next-Gen Library Management System" />
+  <meta property="og:description" content="A complete solution to manage your library with intelligence and incredible speed" />
   <meta property="og:image" content="assets/img/hero-library.png" />
-  <title>7X Library Manager — نظام إدارة المكتبات الذكي</title>
+  <title>7X Library Manager — Smart Library Management System</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
@@ -17,7 +17,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -32,7 +32,7 @@
     <div class="loader-inner">
       <img src="assets/img/logo.png" alt="7X Library Logo" class="loader-logo" />
       <div class="loader-bar"><div class="loader-fill"></div></div>
-      <p class="loader-text">جاري التحميل...</p>
+      <p class="loader-text" data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
     </div>
   </div>
 
@@ -47,19 +47,31 @@
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">
-        <img src="assets/img/logo.png" alt="7X Library" />
-        <span class="nav-brand">7X <span class="brand-accent">Library</span></span>
+        <div class="nav-logo-wrap">
+          <img src="assets/img/7X-LIB-LOGO-WH.png" alt="7X Library" />
+        </div>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#features" class="nav-link">المميزات</a></li>
-        <li><a href="#screenshots" class="nav-link">لقطات الشاشة</a></li>
-        <li><a href="#tech" class="nav-link">التقنيات</a></li>
-        <li><a href="#pricing" class="nav-link">الاقتناء</a></li>
-        <li><a href="#contact" class="nav-link">التواصل</a></li>
+        <li><a href="#features" class="nav-link" data-en="Features" data-ar="المميزات">Features</a></li>
+        <li><a href="#screenshots" class="nav-link" data-en="Screenshots" data-ar="لقطات الشاشة">Screenshots</a></li>
+        <li><a href="#tech" class="nav-link" data-en="Tech Stack" data-ar="التقنيات">Tech Stack</a></li>
+        <li><a href="#pricing" class="nav-link" data-en="Get It" data-ar="الاقتناء">Get It</a></li>
+        <li><a href="#contact" class="nav-link" data-en="Contact" data-ar="التواصل">Contact</a></li>
       </ul>
-      <a href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager"
-         class="btn-cta-nav" target="_blank" id="navWhatsapp">
-        <i class="fab fa-whatsapp"></i> احصل عليه الآن
+
+      <!-- Language Toggle Button -->
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch language">
+        <span class="lang-icon">🌐</span>
+        <span class="lang-label" id="langLabel">العربية</span>
+        <span class="lang-arrow"><i class="fas fa-chevron-down"></i></span>
+      </button>
+
+      <a href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+         class="btn-cta-nav" target="_blank" id="navWhatsapp"
+         data-en-href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+         data-ar-href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager">
+        <i class="fab fa-whatsapp"></i>
+        <span data-en="Get It Now" data-ar="احصل عليه الآن">Get It Now</span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -77,48 +89,49 @@
     <div class="hero-content">
       <div class="hero-badge reveal-up">
         <i class="fas fa-bolt"></i>
-        <span>الجيل القادم من إدارة المكتبات</span>
+        <span data-en="Next Generation Library Management" data-ar="الجيل القادم من إدارة المكتبات">Next Generation Library Management</span>
       </div>
       <h1 class="hero-title reveal-up">
-        أدر مكتبتك بـ
-        <span class="gradient-text">ذكاء مذهل</span>
-        <br />مع <span class="brand-text">7X Library</span>
+        <span data-en="Manage your library with" data-ar="أدر مكتبتك بـ">Manage your library with</span>
+        <span class="gradient-text" data-en="Incredible Intelligence" data-ar="ذكاء مذهل">Incredible Intelligence</span>
+        <br /><span data-en="using " data-ar="مع "></span><span class="brand-text">7X Library</span>
       </h1>
-      <p class="hero-subtitle reveal-up">
-        نظام متكامل وخفيف يجمع بين قوة نقطة البيع، إدارة المخزون، الفواتير الاحترافية، والتقارير التفاعلية —
-        كل ما تحتاجه في منصة واحدة بتصميم زجاجي عصري
+      <p class="hero-subtitle reveal-up" data-en="A complete, lightweight system combining the power of POS, inventory management, professional invoicing, and interactive reports — everything you need in one platform with a modern glassmorphism design." data-ar="نظام متكامل وخفيف يجمع بين قوة نقطة البيع، إدارة المخزون، الفواتير الاحترافية، والتقارير التفاعلية — كل ما تحتاجه في منصة واحدة بتصميم زجاجي عصري">
+        A complete, lightweight system combining the power of POS, inventory management, professional invoicing, and interactive reports — everything you need in one platform with a modern glassmorphism design.
       </p>
       <div class="hero-actions reveal-up">
-        <a href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager"
-           class="btn-primary" target="_blank" id="heroWhatsapp">
+        <a href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+           class="btn-primary" target="_blank" id="heroWhatsapp"
+           data-en-href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+           data-ar-href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager">
           <i class="fab fa-whatsapp"></i>
-          <span>احصل على النظام الآن</span>
+          <span data-en="Get the System Now" data-ar="احصل على النظام الآن">Get the System Now</span>
           <div class="btn-shine"></div>
         </a>
         <a href="#screenshots" class="btn-secondary">
           <i class="fas fa-play"></i>
-          <span>شاهد الميزات</span>
+          <span data-en="See Features" data-ar="شاهد الميزات">See Features</span>
         </a>
       </div>
       <div class="hero-stats reveal-up">
         <div class="stat-item">
           <span class="stat-num" data-target="12">0</span>
-          <span class="stat-label">وحدة متكاملة</span>
+          <span class="stat-label" data-en="Integrated Modules" data-ar="وحدة متكاملة">Integrated Modules</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-num" data-target="14">0</span>
-          <span class="stat-label">جدول قاعدة بيانات</span>
+          <span class="stat-label" data-en="DB Tables" data-ar="جدول قاعدة بيانات">DB Tables</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-num" data-target="100">0</span>
-          <span class="stat-label">% أمان SQL</span>
+          <span class="stat-label" data-en="% SQL Security" data-ar="% أمان SQL">% SQL Security</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-num" data-target="5">0</span>
-          <span class="stat-label">تقارير تفاعلية</span>
+          <span class="stat-label" data-en="Interactive Reports" data-ar="تقارير تفاعلية">Interactive Reports</span>
         </div>
       </div>
     </div>
@@ -137,28 +150,28 @@
         <i class="fas fa-chart-line"></i>
         <div>
           <span class="fc-val">+24%</span>
-          <span class="fc-lbl">أرباح الشهر</span>
+          <span class="fc-lbl" data-en="Monthly Profit" data-ar="أرباح الشهر">Monthly Profit</span>
         </div>
       </div>
       <div class="floating-card card-2">
         <i class="fas fa-barcode"></i>
         <div>
           <span class="fc-val">1,240</span>
-          <span class="fc-lbl">عملية بيع اليوم</span>
+          <span class="fc-lbl" data-en="Sales Today" data-ar="عملية بيع اليوم">Sales Today</span>
         </div>
       </div>
       <div class="floating-card card-3">
         <i class="fas fa-shield-halved"></i>
         <div>
           <span class="fc-val">100%</span>
-          <span class="fc-lbl">حماية البيانات</span>
+          <span class="fc-lbl" data-en="Data Protection" data-ar="حماية البيانات">Data Protection</span>
         </div>
       </div>
       </div>
     </div><!-- /hero-inner -->
     <div class="hero-scroll-hint">
       <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-      <span>مرر للاسفل</span>
+      <span data-en="Scroll Down" data-ar="مرر للاسفل">Scroll Down</span>
     </div>
   </section>
 
@@ -166,9 +179,9 @@
   <section class="features" id="features">
     <div class="section-container">
       <div class="section-header">
-        <div class="section-badge reveal-up"><i class="fas fa-star"></i> المميزات</div>
-        <h2 class="section-title reveal-up">كل شيء تحتاجه <span class="gradient-text">في مكان واحد</span></h2>
-        <p class="section-desc reveal-up">نظام 7X Library يوفر لك مجموعة شاملة من الأدوات الاحترافية لإدارة مكتبتك بكفاءة عالية</p>
+        <div class="section-badge reveal-up"><i class="fas fa-star"></i> <span data-en="Features" data-ar="المميزات">Features</span></div>
+        <h2 class="section-title reveal-up"><span data-en="Everything You Need " data-ar="كل شيء تحتاجه ">Everything You Need </span><span class="gradient-text" data-en="in One Place" data-ar="في مكان واحد">in One Place</span></h2>
+        <p class="section-desc reveal-up" data-en="7X Library provides you with a comprehensive set of professional tools to manage your library with maximum efficiency." data-ar="نظام 7X Library يوفر لك مجموعة شاملة من الأدوات الاحترافية لإدارة مكتبتك بكفاءة عالية">7X Library provides you with a comprehensive set of professional tools to manage your library with maximum efficiency.</p>
       </div>
       <div class="features-grid">
 
@@ -176,12 +189,12 @@
           <div class="feature-icon icon-purple">
             <i class="fas fa-cash-register"></i>
           </div>
-          <h3>نقطة البيع POS</h3>
-          <p>واجهة بيع سريعة مع دعم ماسح الباركود، تطبيق الخصومات، الخدمات السريعة، وطباعة الإيصالات فوراً</p>
+          <h3 data-en="POS Point of Sale" data-ar="نقطة البيع POS">POS Point of Sale</h3>
+          <p data-en="Fast sales interface with barcode scanner support, discount application, quick services, and instant receipt printing." data-ar="واجهة بيع سريعة مع دعم ماسح الباركود، تطبيق الخصومات، الخدمات السريعة، وطباعة الإيصالات فوراً">Fast sales interface with barcode scanner support, discount application, quick services, and instant receipt printing.</p>
           <div class="feature-tags">
-            <span>ماسح باركود</span>
-            <span>خصومات</span>
-            <span>سريع</span>
+            <span data-en="Barcode" data-ar="ماسح باركود">Barcode</span>
+            <span data-en="Discounts" data-ar="خصومات">Discounts</span>
+            <span data-en="Fast" data-ar="سريع">Fast</span>
           </div>
         </div>
 
@@ -189,12 +202,12 @@
           <div class="feature-icon icon-blue">
             <i class="fas fa-file-invoice"></i>
           </div>
-          <h3>الفواتير الاحترافية</h3>
-          <p>فواتير A4 رسمية وإيصالات حرارية Thermal قابلة للطباعة مع تصدير PDF فوري وبيانات المكتبة</p>
+          <h3 data-en="Professional Invoicing" data-ar="الفواتير الاحترافية">Professional Invoicing</h3>
+          <p data-en="Official A4 invoices and printable thermal receipts with instant PDF export and library branding." data-ar="فواتير A4 رسمية وإيصالات حرارية Thermal قابلة للطباعة مع تصدير PDF فوري وبيانات المكتبة">Official A4 invoices and printable thermal receipts with instant PDF export and library branding.</p>
           <div class="feature-tags">
             <span>A4 + Thermal</span>
             <span>PDF</span>
-            <span>طباعة</span>
+            <span data-en="Print" data-ar="طباعة">Print</span>
           </div>
         </div>
 
@@ -202,12 +215,12 @@
           <div class="feature-icon icon-green">
             <i class="fas fa-boxes-stacked"></i>
           </div>
-          <h3>إدارة المخزون</h3>
-          <p>تتبع المنتجات، تنبيهات النواقص التلقائية، رفع صور المنتجات، وإدارة الفئات بكل سهولة</p>
+          <h3 data-en="Inventory Management" data-ar="إدارة المخزون">Inventory Management</h3>
+          <p data-en="Track products, automatic low-stock alerts, product image uploads, and category management with ease." data-ar="تتبع المنتجات، تنبيهات النواقص التلقائية، رفع صور المنتجات، وإدارة الفئات بكل سهولة">Track products, automatic low-stock alerts, product image uploads, and category management with ease.</p>
           <div class="feature-tags">
-            <span>تنبيهات</span>
-            <span>صور</span>
-            <span>فئات</span>
+            <span data-en="Alerts" data-ar="تنبيهات">Alerts</span>
+            <span data-en="Images" data-ar="صور">Images</span>
+            <span data-en="Categories" data-ar="فئات">Categories</span>
           </div>
         </div>
 
@@ -215,12 +228,12 @@
           <div class="feature-icon icon-orange">
             <i class="fas fa-chart-bar"></i>
           </div>
-          <h3>التقارير التفاعلية</h3>
-          <p>5 تقارير شاملة: المبيعات، المصاريف، الأرباح، المخزون، ولوحة عامة — مع رسوم بيانية وتصدير PDF</p>
+          <h3 data-en="Interactive Reports" data-ar="التقارير التفاعلية">Interactive Reports</h3>
+          <p data-en="5 comprehensive reports: sales, expenses, profits, inventory, and general dashboard — with charts and PDF export." data-ar="5 تقارير شاملة: المبيعات، المصاريف، الأرباح، المخزون، ولوحة عامة — مع رسوم بيانية وتصدير PDF">5 comprehensive reports: sales, expenses, profits, inventory, and general dashboard — with charts and PDF export.</p>
           <div class="feature-tags">
             <span>Chart.js</span>
             <span>PDF</span>
-            <span>5 تقارير</span>
+            <span data-en="5 Reports" data-ar="5 تقارير">5 Reports</span>
           </div>
         </div>
 
@@ -228,8 +241,8 @@
           <div class="feature-icon icon-red">
             <i class="fas fa-shield-halved"></i>
           </div>
-          <h3>أمان من الدرجة الأولى</h3>
-          <p>حماية كاملة من SQL Injection عبر PDO Prepared Statements، وحماية XSS، وتشفير كلمات المرور</p>
+          <h3 data-en="Top-Tier Security" data-ar="أمان من الدرجة الأولى">Top-Tier Security</h3>
+          <p data-en="Full protection against SQL Injection via PDO Prepared Statements, XSS protection, and password hashing." data-ar="حماية كاملة من SQL Injection عبر PDO Prepared Statements، وحماية XSS، وتشفير كلمات المرور">Full protection against SQL Injection via PDO Prepared Statements, XSS protection, and password hashing.</p>
           <div class="feature-tags">
             <span>PDO</span>
             <span>XSS</span>
@@ -241,12 +254,12 @@
           <div class="feature-icon icon-pink">
             <i class="fas fa-users"></i>
           </div>
-          <h3>إدارة المستخدمين</h3>
-          <p>أدوار متعددة (Admin / Seller)، تفعيل وتعطيل الحسابات، وسجل نشاط دقيق لكل عملية</p>
+          <h3 data-en="User Management" data-ar="إدارة المستخدمين">User Management</h3>
+          <p data-en="Multiple roles (Admin / Seller), account activation and deactivation, and detailed activity logs for every operation." data-ar="أدوار متعددة (Admin / Seller)، تفعيل وتعطيل الحسابات، وسجل نشاط دقيق لكل عملية">Multiple roles (Admin / Seller), account activation and deactivation, and detailed activity logs for every operation.</p>
           <div class="feature-tags">
             <span>Admin</span>
             <span>Seller</span>
-            <span>سجل</span>
+            <span data-en="Logs" data-ar="سجل">Logs</span>
           </div>
         </div>
 
@@ -254,12 +267,12 @@
           <div class="feature-icon icon-cyan">
             <i class="fas fa-truck"></i>
           </div>
-          <h3>الموردون والمشتريات</h3>
-          <p>تسجيل المشتريات وربطها بالموردين، رفع فاتورة الشراء، وإدارة قاعدة بيانات الموردين</p>
+          <h3 data-en="Suppliers & Purchases" data-ar="الموردون والمشتريات">Suppliers & Purchases</h3>
+          <p data-en="Record purchases and link them to suppliers, upload purchase invoices, and manage your supplier database." data-ar="تسجيل المشتريات وربطها بالموردين، رفع فاتورة الشراء، وإدارة قاعدة بيانات الموردين">Record purchases and link them to suppliers, upload purchase invoices, and manage your supplier database.</p>
           <div class="feature-tags">
-            <span>موردون</span>
-            <span>مشتريات</span>
-            <span>فواتير</span>
+            <span data-en="Suppliers" data-ar="موردون">Suppliers</span>
+            <span data-en="Purchases" data-ar="مشتريات">Purchases</span>
+            <span data-en="Invoices" data-ar="فواتير">Invoices</span>
           </div>
         </div>
 
@@ -267,8 +280,8 @@
           <div class="feature-icon icon-gold">
             <i class="fas fa-moon"></i>
           </div>
-          <h3>الوضع الفاتح / المظلم</h3>
-          <p>دعم كامل لـ Light/Dark Mode مع دعم RTL للعربية و LTR للفرنسية — تجربة مستخدم راقية</p>
+          <h3 data-en="Light / Dark Mode" data-ar="الوضع الفاتح / المظلم">Light / Dark Mode</h3>
+          <p data-en="Full support for Light/Dark Mode with RTL support for Arabic and LTR for French — a premium user experience." data-ar="دعم كامل لـ Light/Dark Mode مع دعم RTL للعربية و LTR للفرنسية — تجربة مستخدم راقية">Full support for Light/Dark Mode with RTL support for Arabic and LTR for French — a premium user experience.</p>
           <div class="feature-tags">
             <span>Dark Mode</span>
             <span>RTL</span>
@@ -284,22 +297,22 @@
   <section class="screenshots" id="screenshots">
     <div class="section-container">
       <div class="section-header">
-        <div class="section-badge reveal-up"><i class="fas fa-images"></i> لقطات الشاشة</div>
-        <h2 class="section-title reveal-up">شاهد النظام <span class="gradient-text">بنفسك</span></h2>
-        <p class="section-desc reveal-up">تصميم زجاجي عصري يجمع الجمال مع الوظيفية الاحترافية</p>
+        <div class="section-badge reveal-up"><i class="fas fa-images"></i> <span data-en="Screenshots" data-ar="لقطات الشاشة">Screenshots</span></div>
+        <h2 class="section-title reveal-up"><span data-en="See the System " data-ar="شاهد النظام ">See the System </span><span class="gradient-text" data-en="for Yourself" data-ar="بنفسك">for Yourself</span></h2>
+        <p class="section-desc reveal-up" data-en="A modern glassmorphism design that combines beauty with professional functionality." data-ar="تصميم زجاجي عصري يجمع الجمال مع الوظيفية الاحترافية">A modern glassmorphism design that combines beauty with professional functionality.</p>
       </div>
       <div class="screenshots-tabs">
         <button class="tab-btn active" data-tab="pos" id="tabPos">
-          <i class="fas fa-cash-register"></i> نقطة البيع
+          <i class="fas fa-cash-register"></i> <span data-en="Point of Sale" data-ar="نقطة البيع">Point of Sale</span>
         </button>
         <button class="tab-btn" data-tab="reports" id="tabReports">
-          <i class="fas fa-chart-bar"></i> التقارير
+          <i class="fas fa-chart-bar"></i> <span data-en="Reports" data-ar="التقارير">Reports</span>
         </button>
         <button class="tab-btn" data-tab="inventory" id="tabInventory">
-          <i class="fas fa-boxes-stacked"></i> المخزون
+          <i class="fas fa-boxes-stacked"></i> <span data-en="Inventory" data-ar="المخزون">Inventory</span>
         </button>
         <button class="tab-btn" data-tab="invoices" id="tabInvoices">
-          <i class="fas fa-file-invoice"></i> الفواتير
+          <i class="fas fa-file-invoice"></i> <span data-en="Invoices" data-ar="الفواتير">Invoices</span>
         </button>
       </div>
       <div class="screenshots-content">
@@ -309,20 +322,22 @@
               <div class="ss-bar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
-              <img src="assets/img/pos-ui.png" alt="نقطة البيع POS" loading="lazy" />
+              <img src="assets/img/pos-ui.png" alt="POS Point of Sale" loading="lazy" />
             </div>
             <div class="ss-info">
-              <h3><i class="fas fa-cash-register"></i> نقطة البيع السريعة</h3>
+              <h3><i class="fas fa-cash-register"></i> <span data-en="Fast Point of Sale" data-ar="نقطة البيع السريعة">Fast Point of Sale</span></h3>
               <ul>
-                <li><i class="fas fa-check"></i> ماسح باركود مدمج للبيع الفوري</li>
-                <li><i class="fas fa-check"></i> شبكة منتجات مرئية مع الصور</li>
-                <li><i class="fas fa-check"></i> خدمات سريعة بنقرة واحدة</li>
-                <li><i class="fas fa-check"></i> تطبيق الخصومات بسهولة</li>
-                <li><i class="fas fa-check"></i> طباعة إيصال حراري فوري</li>
+                <li><i class="fas fa-check"></i> <span data-en="Integrated barcode scanner for instant sales" data-ar="ماسح باركود مدمج للبيع الفوري">Integrated barcode scanner for instant sales</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Visual product grid with images" data-ar="شبكة منتجات مرئية مع الصور">Visual product grid with images</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Quick services with one click" data-ar="خدمات سريعة بنقرة واحدة">Quick services with one click</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Apply discounts easily" data-ar="تطبيق الخصومات بسهولة">Apply discounts easily</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Instant thermal receipt printing" data-ar="طباعة إيصال حراري فوري">Instant thermal receipt printing</span></li>
               </ul>
-              <a href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20نقطة%20البيع%20في%207X%20Library"
-                 class="btn-primary-sm" target="_blank">
-                <i class="fab fa-whatsapp"></i> اسأل عن التفاصيل
+              <a href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20the%20POS%20in%207X%20Library"
+                 class="btn-primary-sm" target="_blank"
+                 data-en-href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20the%20POS%20in%207X%20Library"
+                 data-ar-href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20نقطة%20البيع%20في%207X%20Library">
+                <i class="fab fa-whatsapp"></i> <span data-en="Ask for Details" data-ar="اسأل عن التفاصيل">Ask for Details</span>
               </a>
             </div>
           </div>
@@ -333,20 +348,22 @@
               <div class="ss-bar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
-              <img src="assets/img/reports-ui.png" alt="التقارير التفاعلية" loading="lazy" />
+              <img src="assets/img/reports-ui.png" alt="Interactive Reports" loading="lazy" />
             </div>
             <div class="ss-info">
-              <h3><i class="fas fa-chart-bar"></i> التقارير التفاعلية</h3>
+              <h3><i class="fas fa-chart-bar"></i> <span data-en="Interactive Reports" data-ar="التقارير التفاعلية">Interactive Reports</span></h3>
               <ul>
-                <li><i class="fas fa-check"></i> 5 تقارير شاملة متكاملة</li>
-                <li><i class="fas fa-check"></i> رسوم بيانية تفاعلية بـ Chart.js</li>
-                <li><i class="fas fa-check"></i> تصدير PDF باحترافية</li>
-                <li><i class="fas fa-check"></i> فلترة بالتاريخ والفئة</li>
-                <li><i class="fas fa-check"></i> لوحة ملخص يومي/شهري</li>
+                <li><i class="fas fa-check"></i> <span data-en="5 comprehensive integrated reports" data-ar="5 تقارير شاملة متكاملة">5 comprehensive integrated reports</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Interactive charts powered by Chart.js" data-ar="رسوم بيانية تفاعلية بـ Chart.js">Interactive charts powered by Chart.js</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Professional PDF export" data-ar="تصدير PDF باحترافية">Professional PDF export</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Filter by date and category" data-ar="فلترة بالتاريخ والفئة">Filter by date and category</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Daily/Monthly summary dashboard" data-ar="لوحة ملخص يومي/شهري">Daily/Monthly summary dashboard</span></li>
               </ul>
-              <a href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20التقارير%20في%207X%20Library"
-                 class="btn-primary-sm" target="_blank">
-                <i class="fab fa-whatsapp"></i> اسأل عن التفاصيل
+              <a href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20reports%20in%207X%20Library"
+                 class="btn-primary-sm" target="_blank"
+                 data-en-href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20reports%20in%207X%20Library"
+                 data-ar-href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20التقارير%20في%207X%20Library">
+                <i class="fab fa-whatsapp"></i> <span data-en="Ask for Details" data-ar="اسأل عن التفاصيل">Ask for Details</span>
               </a>
             </div>
           </div>
@@ -357,20 +374,22 @@
               <div class="ss-bar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
-              <img src="assets/img/inventory-ui.png" alt="إدارة المخزون" loading="lazy" />
+              <img src="assets/img/inventory-ui.png" alt="Inventory Management" loading="lazy" />
             </div>
             <div class="ss-info">
-              <h3><i class="fas fa-boxes-stacked"></i> إدارة المخزون</h3>
+              <h3><i class="fas fa-boxes-stacked"></i> <span data-en="Inventory Management" data-ar="إدارة المخزون">Inventory Management</span></h3>
               <ul>
-                <li><i class="fas fa-check"></i> تتبع المنتجات بصور عالية الجودة</li>
-                <li><i class="fas fa-check"></i> تنبيهات تلقائية للنواقص</li>
-                <li><i class="fas fa-check"></i> إدارة الفئات والباركود</li>
-                <li><i class="fas fa-check"></i> بحث وفلترة متقدمة</li>
-                <li><i class="fas fa-check"></i> رفع وتعديل صور المنتجات</li>
+                <li><i class="fas fa-check"></i> <span data-en="Track products with high-quality images" data-ar="تتبع المنتجات بصور عالية الجودة">Track products with high-quality images</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Automatic low-stock alerts" data-ar="تنبيهات تلقائية للنواقص">Automatic low-stock alerts</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Category and barcode management" data-ar="إدارة الفئات والباركود">Category and barcode management</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Advanced search and filtering" data-ar="بحث وفلترة متقدمة">Advanced search and filtering</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Upload and edit product images" data-ar="رفع وتعديل صور المنتجات">Upload and edit product images</span></li>
               </ul>
-              <a href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20المخزون%20في%207X%20Library"
-                 class="btn-primary-sm" target="_blank">
-                <i class="fab fa-whatsapp"></i> اسأل عن التفاصيل
+              <a href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20inventory%20in%207X%20Library"
+                 class="btn-primary-sm" target="_blank"
+                 data-en-href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20inventory%20in%207X%20Library"
+                 data-ar-href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20المخزون%20في%207X%20Library">
+                <i class="fab fa-whatsapp"></i> <span data-en="Ask for Details" data-ar="اسأل عن التفاصيل">Ask for Details</span>
               </a>
             </div>
           </div>
@@ -381,20 +400,22 @@
               <div class="ss-bar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               </div>
-              <img src="assets/img/invoice-ui.png" alt="الفواتير" loading="lazy" />
+              <img src="assets/img/invoice-ui.png" alt="Invoices" loading="lazy" />
             </div>
             <div class="ss-info">
-              <h3><i class="fas fa-file-invoice"></i> الفواتير الاحترافية</h3>
+              <h3><i class="fas fa-file-invoice"></i> <span data-en="Professional Invoices" data-ar="الفواتير الاحترافية">Professional Invoices</span></h3>
               <ul>
-                <li><i class="fas fa-check"></i> فاتورة A4 رسمية قابلة للطباعة</li>
-                <li><i class="fas fa-check"></i> إيصال حراري 80mm</li>
-                <li><i class="fas fa-check"></i> تصدير PDF باحترافية</li>
-                <li><i class="fas fa-check"></i> شعار وبيانات المكتبة مخصصة</li>
-                <li><i class="fas fa-check"></i> سجل فواتير كامل مع فلاتر</li>
+                <li><i class="fas fa-check"></i> <span data-en="Printable official A4 invoice" data-ar="فاتورة A4 رسمية قابلة للطباعة">Printable official A4 invoice</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="80mm thermal receipt" data-ar="إيصال حراري 80mm">80mm thermal receipt</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Professional PDF export" data-ar="تصدير PDF باحترافية">Professional PDF export</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Customized logo and library data" data-ar="شعار وبيانات المكتبة مخصصة">Customized logo and library data</span></li>
+                <li><i class="fas fa-check"></i> <span data-en="Complete invoice history with filters" data-ar="سجل فواتير كامل مع فلاتر">Complete invoice history with filters</span></li>
               </ul>
-              <a href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20الفواتير%20في%207X%20Library"
-                 class="btn-primary-sm" target="_blank">
-                <i class="fab fa-whatsapp"></i> اسأل عن التفاصيل
+              <a href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20invoices%20in%207X%20Library"
+                 class="btn-primary-sm" target="_blank"
+                 data-en-href="https://wa.me/212607599716?text=I%20want%20to%20know%20more%20about%20invoices%20in%207X%20Library"
+                 data-ar-href="https://wa.me/212607599716?text=أريد%20معرفة%20المزيد%20عن%20الفواتير%20في%207X%20Library">
+                <i class="fab fa-whatsapp"></i> <span data-en="Ask for Details" data-ar="اسأل عن التفاصيل">Ask for Details</span>
               </a>
             </div>
           </div>
@@ -407,9 +428,9 @@
   <section class="tech" id="tech">
     <div class="section-container">
       <div class="section-header">
-        <div class="section-badge reveal-up"><i class="fas fa-code"></i> التقنيات</div>
-        <h2 class="section-title reveal-up">بُني بأفضل <span class="gradient-text">التقنيات</span></h2>
-        <p class="section-desc reveal-up">خفيف، سريع، وآمن — بدون أي Framework ثقيل</p>
+        <div class="section-badge reveal-up"><i class="fas fa-code"></i> <span data-en="Tech Stack" data-ar="التقنيات">Tech Stack</span></div>
+        <h2 class="section-title reveal-up"><span data-en="Built with the Best " data-ar="بُني بأفضل ">Built with the Best </span><span class="gradient-text" data-en="Technologies" data-ar="التقنيات">Technologies</span></h2>
+        <p class="section-desc reveal-up" data-en="Lightweight, fast, and secure — without any heavy framework." data-ar="خفيف، سريع، وآمن — بدون أي Framework ثقيل">Lightweight, fast, and secure — without any heavy framework.</p>
       </div>
       <div class="tech-grid">
         <div class="tech-card reveal-up" data-delay="0">
@@ -417,42 +438,42 @@
             <i class="fab fa-php" style="color:#8892be"></i>
           </div>
           <h4>PHP 8.3 Vanilla</h4>
-          <p>خام ونظيف — PDO Prepared Statements للحماية القصوى</p>
+          <p data-en="Pure and clean — PDO Prepared Statements for maximum security." data-ar="خام ونظيف — PDO Prepared Statements للحماية القصوى">Pure and clean — PDO Prepared Statements for maximum security.</p>
         </div>
         <div class="tech-card reveal-up" data-delay="100">
           <div class="tech-logo">
             <i class="fab fa-html5" style="color:#e34c26"></i>
           </div>
           <h4>HTML5 + CSS3</h4>
-          <p>بنية دلالية مع متغيرات CSS لتصميم عصري قابل للتخصيص</p>
+          <p data-en="Semantic structure with CSS variables for a modern, customizable design." data-ar="بنية دلالية مع متغيرات CSS لتصميم عصري قابل للتخصيص">Semantic structure with CSS variables for a modern, customizable design.</p>
         </div>
         <div class="tech-card reveal-up" data-delay="200">
           <div class="tech-logo">
             <i class="fab fa-js" style="color:#f7df1e"></i>
           </div>
           <h4>Vanilla JS ES6</h4>
-          <p>جافاسكريبت نقي بدون jQuery — سريع وخفيف</p>
+          <p data-en="Pure JavaScript without jQuery — fast and lightweight." data-ar="جافاسكريبت نقي بدون jQuery — سريع وخفيف">Pure JavaScript without jQuery — fast and lightweight.</p>
         </div>
         <div class="tech-card reveal-up" data-delay="300">
           <div class="tech-logo">
             <i class="fas fa-database" style="color:#4479a1"></i>
           </div>
           <h4>MySQL / MariaDB</h4>
-          <p>قاعدة بيانات قوية — 14 جدول محسّن للأداء</p>
+          <p data-en="Powerful database — 14 performance-optimized tables." data-ar="قاعدة بيانات قوية — 14 جدول محسّن للأداء">Powerful database — 14 performance-optimized tables.</p>
         </div>
         <div class="tech-card reveal-up" data-delay="400">
           <div class="tech-logo">
             <i class="fas fa-chart-pie" style="color:#ff6384"></i>
           </div>
           <h4>Chart.js</h4>
-          <p>رسوم بيانية تفاعلية جميلة ومتجاوبة</p>
+          <p data-en="Beautiful and responsive interactive charts." data-ar="رسوم بيانية تفاعلية جميلة ومتجاوبة">Beautiful and responsive interactive charts.</p>
         </div>
         <div class="tech-card reveal-up" data-delay="500">
           <div class="tech-logo">
             <i class="fas fa-file-pdf" style="color:#dc143c"></i>
           </div>
           <h4>dompdf</h4>
-          <p>توليد تقارير PDF احترافية عبر Composer</p>
+          <p data-en="Generate professional PDF reports via Composer." data-ar="توليد تقارير PDF احترافية عبر Composer">Generate professional PDF reports via Composer.</p>
         </div>
       </div>
     </div>
@@ -462,37 +483,39 @@
   <section class="pricing" id="pricing">
     <div class="section-container">
       <div class="section-header">
-        <div class="section-badge reveal-up"><i class="fas fa-rocket"></i> اقتنِ النظام</div>
-        <h2 class="section-title reveal-up">جاهز لتحويل <span class="gradient-text">مكتبتك؟</span></h2>
-        <p class="section-desc reveal-up">تواصل معنا الآن للحصول على النظام الكامل مع الدعم والتثبيت</p>
+        <div class="section-badge reveal-up"><i class="fas fa-rocket"></i> <span data-en="Get the System" data-ar="اقتنِ النظام">Get the System</span></div>
+        <h2 class="section-title reveal-up"><span data-en="Ready to Transform " data-ar="جاهز لتحويل ">Ready to Transform </span><span class="gradient-text" data-en="Your Library?" data-ar="مكتبتك؟">Your Library?</span></h2>
+        <p class="section-desc reveal-up" data-en="Contact us now to get the full system with support and installation." data-ar="تواصل معنا الآن للحصول على النظام الكامل مع الدعم والتثبيت">Contact us now to get the full system with support and installation.</p>
       </div>
       <div class="pricing-card reveal-up">
         <div class="pricing-glow"></div>
-        <div class="pricing-badge">الأكثر شمولاً</div>
+        <div class="pricing-badge" data-en="Most Comprehensive" data-ar="الأكثر شمولاً">Most Comprehensive</div>
         <div class="pricing-header">
           <img src="assets/img/logo.png" alt="7X Library" class="pricing-logo" />
           <h3>7X Library Manager</h3>
-          <p>النسخة الكاملة</p>
+          <p data-en="Full Version" data-ar="النسخة الكاملة">Full Version</p>
         </div>
         <ul class="pricing-features">
-          <li><i class="fas fa-check-circle"></i> نقطة بيع POS كاملة مع الباركود</li>
-          <li><i class="fas fa-check-circle"></i> فواتير A4 + Thermal + PDF</li>
-          <li><i class="fas fa-check-circle"></i> إدارة مخزون متكاملة</li>
-          <li><i class="fas fa-check-circle"></i> 5 تقارير تفاعلية</li>
-          <li><i class="fas fa-check-circle"></i> إدارة موردين وعملاء</li>
-          <li><i class="fas fa-check-circle"></i> إدارة مستخدمين بأدوار</li>
-          <li><i class="fas fa-check-circle"></i> تتبع المصاريف</li>
-          <li><i class="fas fa-check-circle"></i> سجل النشاط الكامل</li>
-          <li><i class="fas fa-check-circle"></i> Dark/Light Mode + RTL/LTR</li>
-          <li><i class="fas fa-check-circle"></i> دعم فني للتثبيت والإعداد</li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Complete POS with barcode" data-ar="نقطة بيع POS كاملة مع الباركود">Complete POS with barcode</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>A4 + Thermal + PDF</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Complete inventory management" data-ar="إدارة مخزون متكاملة">Complete inventory management</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="5 interactive reports" data-ar="5 تقارير تفاعلية">5 interactive reports</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Supplier and customer management" data-ar="إدارة موردين وعملاء">Supplier and customer management</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Role-based user management" data-ar="إدارة مستخدمين بأدوار">Role-based user management</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Expense tracking" data-ar="تتبع المصاريف">Expense tracking</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Full activity log" data-ar="سجل النشاط الكامل">Full activity log</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>Dark/Light Mode + RTL/LTR</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-en="Technical support for installation & setup" data-ar="دعم فني للتثبيت والإعداد">Technical support for installation & setup</span></li>
         </ul>
-        <a href="https://wa.me/212607599716?text=السلام%20عليكم%20أخي%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager%20الكامل.%20ممكن%20تفاصيل%20أكثر؟"
-           class="btn-cta-big" target="_blank" id="pricingWhatsapp">
+        <a href="https://wa.me/212607599716?text=Hello%20brother%2C%20I%20would%20like%20to%20get%20the%20full%207X%20Library%20Manager%20system.%20Can%20you%20give%20me%20more%20details%3F"
+           class="btn-cta-big" target="_blank" id="pricingWhatsapp"
+           data-en-href="https://wa.me/212607599716?text=Hello%20brother%2C%20I%20would%20like%20to%20get%20the%20full%207X%20Library%20Manager%20system.%20Can%20you%20give%20me%20more%20details%3F"
+           data-ar-href="https://wa.me/212607599716?text=السلام%20عليكم%20أخي%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager%20الكامل.%20ممكن%20تفاصيل%20أكثر؟">
           <i class="fab fa-whatsapp"></i>
-          <span>تواصل عبر واتساب الآن</span>
+          <span data-en="Contact via WhatsApp Now" data-ar="تواصل عبر واتساب الآن">Contact via WhatsApp Now</span>
           <div class="btn-shine"></div>
         </a>
-        <p class="pricing-note"><i class="fas fa-shield-halved"></i> سعر تنافسي — دعم مباشر — تثبيت مجاني</p>
+        <p class="pricing-note"><i class="fas fa-shield-halved"></i> <span data-en="Competitive price — Direct support — Free installation" data-ar="سعر تنافسي — دعم مباشر — تثبيت مجاني">Competitive price — Direct support — Free installation</span></p>
       </div>
     </div>
   </section>
@@ -504,10 +527,9 @@
       <div class="footer-brand">
         <img src="assets/img/logo.png" alt="7X Library" class="footer-logo" />
         <h2 class="footer-title">7X <span class="brand-accent">Library</span> Manager</h2>
-        <p class="footer-tagline">نظام إدارة المكتبات الذكي — الجيل القادم</p>
-        <p class="footer-desc">
-          نظام متكامل لإدارة المكتبات مبني بـ PHP Vanilla مع تصميم زجاجي عصري.
-          خفيف، سريع، وآمن — كل ما تحتاجه في منصة واحدة.
+        <p class="footer-tagline" data-en="Smart Library Management System — Next Generation" data-ar="نظام إدارة المكتبات الذكي — الجيل القادم">Smart Library Management System — Next Generation</p>
+        <p class="footer-desc" data-en="A comprehensive library management system built with PHP Vanilla and modern glassmorphism design. Lightweight, fast, and secure — everything you need in one platform." data-ar="نظام متكامل لإدارة المكتبات مبني بـ PHP Vanilla مع تصميم زجاجي عصري. خفيف، سريع، وآمن — كل ما تحتاجه في منصة واحدة.">
+          A comprehensive library management system built with PHP Vanilla and modern glassmorphism design. Lightweight, fast, and secure — everything you need in one platform.
         </p>
         <!-- Social Links -->
         <div class="social-links">
@@ -530,20 +552,20 @@
       </div>
       <div class="footer-links-section">
         <div class="footer-col">
-          <h4>النظام</h4>
+          <h4 data-en="System" data-ar="النظام">System</h4>
           <ul>
-            <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
-            <li><a href="#screenshots"><i class="fas fa-chevron-left"></i> لقطات الشاشة</a></li>
-            <li><a href="#tech"><i class="fas fa-chevron-left"></i> التقنيات</a></li>
-            <li><a href="#pricing"><i class="fas fa-chevron-left"></i> الاقتناء</a></li>
+            <li><a href="#features"><i class="fas fa-chevron-right footer-arrow"></i> <span data-en="Features" data-ar="المميزات">Features</span></a></li>
+            <li><a href="#screenshots"><i class="fas fa-chevron-right footer-arrow"></i> <span data-en="Screenshots" data-ar="لقطات الشاشة">Screenshots</span></a></li>
+            <li><a href="#tech"><i class="fas fa-chevron-right footer-arrow"></i> <span data-en="Tech Stack" data-ar="التقنيات">Tech Stack</span></a></li>
+            <li><a href="#pricing"><i class="fas fa-chevron-right footer-arrow"></i> <span data-en="Get It" data-ar="الاقتناء">Get It</span></a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>التواصل</h4>
+          <h4 data-en="Contact" data-ar="التواصل">Contact</h4>
           <ul>
             <li>
               <a href="https://wa.me/212607599716" target="_blank" id="footerWhatsapp">
-                <i class="fab fa-whatsapp"></i> واتساب
+                <i class="fab fa-whatsapp"></i> WhatsApp
               </a>
             </li>
             <li>
@@ -571,15 +593,15 @@
       </div>
     </div>
     <div class="footer-bottom">
-
-        <p>© 2026 <span class="brand-accent">SOULAYMAN-7X</span>. جميع الحقوق محفوظة.</p>
- 
+        <p>© 2026 <span class="brand-accent">SOULAYMAN-7X</span>. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
     </div>
   </footer>
 
   <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
-  <a href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager"
-     class="wa-float" target="_blank" id="waFloat" title="تواصل عبر واتساب">
+  <a href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+     class="wa-float" target="_blank" id="waFloat" title="Contact via WhatsApp"
+     data-en-href="https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system"
+     data-ar-href="https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager">
     <i class="fab fa-whatsapp"></i>
     <span class="wa-pulse"></span>
   </a>
