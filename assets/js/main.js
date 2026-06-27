@@ -6,6 +6,122 @@
 'use strict';
 
 // ============================================================
+// LANGUAGE SYSTEM
+// ============================================================
+const LangSystem = (function () {
+  let currentLang = 'en'; // English is default
+
+  const translations = {
+    en: {
+      loaderText:      'Loading...',
+      pageTitle:       '7X Library Manager — Smart Library Management System',
+      metaDesc:        '7X Library Manager — A complete smart library management system built with PHP Vanilla featuring a modern glassmorphism design. POS, invoices, inventory, reports, and more.',
+      langLabel:       'العربية',
+      waFloat:         'Contact via WhatsApp',
+    },
+    ar: {
+      loaderText:      'جاري التحميل...',
+      pageTitle:       '7X Library Manager — نظام إدارة المكتبات الذكي',
+      metaDesc:        '7X Library Manager — نظام إدارة مكتبات متكامل وذكي مبني بـ PHP Vanilla مع تصميم زجاجي عصري. نقطة بيع، فواتير، مخزون، تقارير، وأكثر.',
+      langLabel:       'English',
+      waFloat:         'تواصل عبر واتساب',
+    }
+  };
+
+  function applyLang(lang, animate = true) {
+    currentLang = lang;
+    const body    = document.body;
+    const htmlEl  = document.getElementById('htmlRoot');
+    const t       = translations[lang];
+    const isAr    = lang === 'ar';
+
+    if (animate) {
+      // Fade out
+      body.classList.add('lang-switching');
+      setTimeout(() => {
+        _swapContent(lang, isAr, htmlEl, t);
+        body.classList.remove('lang-switching');
+      }, 250);
+    } else {
+      _swapContent(lang, isAr, htmlEl, t);
+    }
+
+    // Persist
+    localStorage.setItem('7x-lang', lang);
+  }
+
+  function _swapContent(lang, isAr, htmlEl, t) {
+    const body = document.body;
+
+    // HTML attributes
+    htmlEl.setAttribute('lang', lang);
+    htmlEl.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+    // Body class
+    if (isAr) {
+      body.classList.add('lang-ar');
+    } else {
+      body.classList.remove('lang-ar');
+    }
+
+    // Page meta
+    document.title = t.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
+
+    // Swap all [data-en] / [data-ar] text nodes
+    const allNodes = document.querySelectorAll('[data-en], [data-ar]');
+    allNodes.forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val !== null) {
+        // Don't overwrite child elements — only set textContent if no children
+        if (el.children.length === 0) {
+          el.textContent = val;
+        }
+      }
+    });
+
+    // Swap href for WhatsApp links
+    const waLinks = document.querySelectorAll('[data-en-href][data-ar-href]');
+    waLinks.forEach(el => {
+      const href = el.getAttribute('data-' + lang + '-href');
+      if (href) el.setAttribute('href', href);
+    });
+
+    // Update lang toggle label
+    const langLabel = document.getElementById('langLabel');
+    if (langLabel) langLabel.textContent = t.langLabel;
+
+    // Update waFloat title
+    const waFloat = document.getElementById('waFloat');
+    if (waFloat) waFloat.setAttribute('title', t.waFloat);
+
+    // Animate toggle button spin
+    const toggleBtn = document.getElementById('langToggle');
+    if (toggleBtn) {
+      toggleBtn.classList.add('switching');
+      setTimeout(() => toggleBtn.classList.remove('switching'), 450);
+    }
+  }
+
+  function toggle() {
+    applyLang(currentLang === 'en' ? 'ar' : 'en', true);
+  }
+
+  function init() {
+    // Load saved language or default to English
+    const saved = localStorage.getItem('7x-lang') || 'en';
+    applyLang(saved, false);
+
+    // Desktop toggle button
+    const btn = document.getElementById('langToggle');
+    if (btn) btn.addEventListener('click', toggle);
+  }
+
+  return { init, toggle, getCurrent: () => currentLang };
+})();
+
+// ============================================================
 // LOADER
 // ============================================================
 window.addEventListener('load', () => {
@@ -19,6 +135,11 @@ window.addEventListener('load', () => {
     revealOnScroll();
     animateCounters();
   }, 1800);
+});
+
+// Init language system immediately (before DOM interactive)
+document.addEventListener('DOMContentLoaded', () => {
+  LangSystem.init();
 });
 
 // ============================================================
@@ -149,11 +270,32 @@ window.addEventListener('load', () => {
 
   // Add WhatsApp button inside mobile menu
   const waLink = document.createElement('a');
-  waLink.href = "https://wa.me/212XXXXXXXXX?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager";
+  waLink.setAttribute('data-en-href', "https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system");
+  waLink.setAttribute('data-ar-href', "https://wa.me/212607599716?text=السلام%20عليكم%2C%20أريد%20الحصول%20على%20نظام%207X%20Library%20Manager");
+  waLink.href = "https://wa.me/212607599716?text=Hello%2C%20I%20would%20like%20to%20get%20the%207X%20Library%20Manager%20system";
   waLink.target = '_blank';
   waLink.className = 'btn-cta-nav-mobile';
-  waLink.innerHTML = '<i class="fab fa-whatsapp"></i> احصل عليه الآن';
+  waLink.innerHTML = '<i class="fab fa-whatsapp"></i> <span data-en="Get It Now" data-ar="احصل عليه الآن">Get It Now</span>';
   navLinks.appendChild(waLink);
+
+  // Add language toggle inside mobile menu
+  const mobileLangBtn = document.createElement('button');
+  mobileLangBtn.className = 'lang-toggle-mobile';
+  mobileLangBtn.id = 'langToggleMobile';
+  mobileLangBtn.innerHTML = '🌐 <span id="mobileLangLabel">العربية</span>';
+  mobileLangBtn.addEventListener('click', () => {
+    LangSystem.toggle();
+    toggle.classList.remove('open');
+    navLinks.classList.remove('open');
+    // Update mobile label
+    setTimeout(() => {
+      const mobileLabel = document.getElementById('mobileLangLabel');
+      if (mobileLabel) {
+        mobileLabel.textContent = LangSystem.getCurrent() === 'en' ? 'العربية' : 'English';
+      }
+    }, 300);
+  });
+  navLinks.appendChild(mobileLangBtn);
 
   // Active link on scroll
   const sections = document.querySelectorAll('section[id], footer[id]');
@@ -338,3 +480,4 @@ setTimeout(() => {
 
 console.log('%c🚀 7X Library Manager', 'color:#7c5cff;font-size:20px;font-weight:900;');
 console.log('%cBuilt by SOULAYMAN-7X | 2026', 'color:#a1a1aa;font-size:12px;');
+console.log('%c🌐 Bilingual EN/AR — v2.0', 'color:#4361ee;font-size:11px;');
